@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class BuildTextField extends StatefulWidget {
+class BuildTextField extends StatelessWidget {
   const BuildTextField({
     super.key,
     required this.hintText,
@@ -16,45 +16,37 @@ class BuildTextField extends StatefulWidget {
   final TextEditingController controller;
   final TextInputType keyboardType;
 
-
-  @override
-  State<BuildTextField> createState() => _BuildTextFieldState();
-}
-
-class _BuildTextFieldState extends State<BuildTextField> {
-  final TextEditingController _nameTEController = TextEditingController();
-
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: TextFormField(
-        controller: _nameTEController,
+        controller: controller, // এখানে widget.controller ব্যবহার হবে
         validator: (value) {
           if (value == null || value.isEmpty) {
-            return widget.errorText;
+            return errorText;
           }
           return null;
         },
-        keyboardType: widget.keyboardType,
-        cursorColor: Color(0xffE6733A),
-        style: TextStyle(color: Color(0xffE6733A)),
+        keyboardType: keyboardType,
+        cursorColor: const Color(0xffE6733A),
+        style: const TextStyle(color: Colors.black),
         decoration: InputDecoration(
-          hintText: widget.hintText,
-          hintStyle: TextStyle(color: Colors.grey),
-          labelText: widget.labelText,
-          labelStyle: TextStyle(color: Color(0xffE6733A)),
+          hintText: hintText,
+          hintStyle: const TextStyle(color: Colors.grey),
+          labelText: labelText,
+          labelStyle: const TextStyle(color: Color(0xffE6733A)),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(15),
-            borderSide: BorderSide(color: Color(0xffE6733A), width: 1),
+            borderSide: const BorderSide(color: Color(0xffE6733A), width: 1),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(15),
-            borderSide: BorderSide(color: Color(0xffE6733A), width: 1),
+            borderSide: const BorderSide(color: Color(0xffE6733A), width: 1),
           ),
           errorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(15),
-            borderSide: BorderSide(color: Colors.red, width: 1),
+            borderSide: const BorderSide(color: Colors.red, width: 1),
           ),
         ),
       ),

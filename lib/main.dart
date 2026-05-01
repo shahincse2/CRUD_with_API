@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'app.dart';
+import 'crud_app.dart';
 
 void main() {
   runApp(const MyApp());
@@ -15,9 +15,9 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Flutter Demo',
       theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: Color(0xffE6733A)),
+        colorScheme: ColorScheme.fromSeed(seedColor: Color(0xffE6733A)),
       ),
-      home: const MyHomePage(),
+      home: const CRUDApp(),
     );
   }
 }
