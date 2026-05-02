@@ -67,9 +67,9 @@ class _DialogBoxState extends State<DialogBox> {
     super.initState();
     if(widget.product != null){
       _nameTEController.text = widget.product!.productName ?? '';
-      _priceTEController.text = widget.product!.unitPrice ?? '';
-      _totalPriceTEController.text = widget.product!.totalPrice ?? '';
-      _qtyTEController.text = widget.product!.qty ?? '';
+      _priceTEController.text = widget.product!.unitPrice.toString() ?? '';
+      _totalPriceTEController.text = widget.product!.totalPrice.toString() ?? '';
+      _qtyTEController.text = widget.product!.qty.toString() ?? '';
       _productCodeTEController.text = widget.product!.productCode ?? '';
       _imgTEController.text = widget.product!.img ?? '';
     }
@@ -102,7 +102,7 @@ class _DialogBoxState extends State<DialogBox> {
                   labelText: widget.productCodeLabel,
                   errorText: widget.productCodeErrorText,
                   controller: _productCodeTEController,
-                  keyboardType: TextInputType.number,
+                  keyboardType: TextInputType.text,
                 ),
 
                 const SizedBox(height: 24),
@@ -135,16 +135,7 @@ class _DialogBoxState extends State<DialogBox> {
                   controller: _qtyTEController,
                   keyboardType: TextInputType.number,
                 ),
-                const SizedBox(height: 24),
 
-                // Product TotalPrice
-                BuildTextField(
-                  hintText: widget.productTotalPriceHintText,
-                  labelText: widget.productTotalPriceLabel,
-                  errorText: widget.productTotalPriceErrorText,
-                  controller: _totalPriceTEController,
-                  keyboardType: TextInputType.number,
-                ),
                 const SizedBox(height: 24),
 
                 // Product Image

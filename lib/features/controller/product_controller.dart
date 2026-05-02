@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 
 class ProductController {
   List<Data> products = [];
+  List<Data> searchResults = [];
   bool isLoading = false;
 
   Future<bool> fetchProducts() async {
@@ -54,15 +55,17 @@ class ProductController {
         url,
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode({
-          'Img': img,
-          'ProductName': name,
-          'UnitPrice': unitPrice,
-          'Qty': qty,
-          'ProductCode': productCode,
-          'TotalPrice': totalPrice,
+          "ProductName": name,
+          "ProductCode": productCode,
+          "Qty": qty,
+          "UnitPrice": unitPrice,
+          "Img": img,
         }),
       );
-      if (response.statusCode == 200) {
+
+      debugPrint("Create Response: ${response.body}");
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
         return true;
       } else {
         debugPrint('Create Failed: ${response.body}');
@@ -117,7 +120,6 @@ class ProductController {
           'UnitPrice': unitPrice,
           'Qty': qty,
           'ProductCode': productCode,
-          'TotalPrice': totalPrice,
           'Img': img,
         }),
       );
@@ -136,5 +138,34 @@ class ProductController {
       debugPrint('Error: $e');
       return false;
     }
+  }
+  
+  Future<bool> searchProduct(String keyword) async {
+
+    if (keyword.isEmpty) {
+      searchResults = [];
+      return true;
+    }
+
+    final Uri url = Uri.parse("${Urls.searchProduct}?keyword=$keyword");
+
+    try{
+      final response = await http.get(url);
+      debugPrint("Search Response: ${response.body}");
+
+      if(response.statusCode == 200){
+        final json = jsonDecode(response.body);
+        if(json['status'] == 'success'){
+          final model = ProductModel.fromJson(json);
+          searchResults = model.data ?? [];
+          return true;
+        }
+      }
+      return false;
+    } catch (e){
+      debugPrint("Search Error: $e");
+      return false;
+    }
+
   }
 }

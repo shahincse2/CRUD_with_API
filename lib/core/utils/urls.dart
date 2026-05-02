@@ -4,4 +4,5 @@ class Urls {
   static const String createProduct = '$baseURL/CreateProduct';
   static const String updateProduct = '$baseURL/UpdateProduct';
   static String deleteProduct(String id) => '$baseURL/DeleteProduct/$id';
+  static String searchProduct = '$baseURL/SearchProduct';
 }

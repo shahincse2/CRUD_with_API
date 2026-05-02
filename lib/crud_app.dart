@@ -1,8 +1,8 @@
 import 'package:crud_with_api/features/controller/product_controller.dart';
 import 'package:flutter/material.dart';
-
 import 'core/constant/app_string.dart';
 import 'features/widgets/dialog_box.dart';
+import 'features/widgets/product_search_delegate.dart';
 
 class CRUDApp extends StatefulWidget {
   const CRUDApp({super.key});
@@ -58,6 +58,18 @@ class _CRUDAppState extends State<CRUDApp> {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(bottom: Radius.circular(30)),
         ),
+        actions: [
+          IconButton(
+            onPressed: () async {
+              showSearch(
+                context: context,
+                delegate: ProductSearchDelegate(productController),
+              );
+            },
+            icon: Icon(Icons.search),
+            color: Colors.white,
+          ),
+        ],
       ),
       body: productController.isLoading
           ? const Center(child: CircularProgressIndicator())
@@ -91,8 +103,11 @@ class _CRUDAppState extends State<CRUDApp> {
                             width: double.infinity,
                             fit: BoxFit.cover,
                             errorBuilder: (context, error, stackTrace) {
-                              return const Center(
-                                child: Icon(Icons.error, color: Colors.red),
+                              return Container(
+                                color: Colors.grey[200],
+                                child: const Center(
+                                  child: Icon(Icons.broken_image, size: 40, color: Colors.grey),
+                                ),
                               );
                             },
                             loadingBuilder: (context, child, loadingProgress) {
@@ -115,7 +130,7 @@ class _CRUDAppState extends State<CRUDApp> {
                           ),
                         ),
                         Text(
-                          "Price: \$${product.totalPrice} | QTY: ${product.qty}",
+                          "Price: \$${product.unitPrice} | QTY: ${product.qty}",
                         ),
                         Row(
                           children: [
